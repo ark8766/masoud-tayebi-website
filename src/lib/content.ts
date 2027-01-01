@@ -9,12 +9,15 @@ export interface WorkItem {
   year: string;
   venue: string;
   description: string;
-  image: string;
+  image?: string;
 }
 
 export interface NewsItem {
+  category?: "global" | "interview" | "note" | "news";
   title: string;
   date: string;
+  source?: string;
+  url?: string;
   summary: string;
 }
 
@@ -25,9 +28,22 @@ export interface VideoItem {
   description: string;
 }
 
+export interface CourseItem {
+  title: string;
+  tag: string;
+  description: string;
+  meta: string;
+  url?: string;
+}
+
 export interface SiteContent {
   lang: Locale;
   dir: "rtl" | "ltr";
+  seo?: {
+    title: string;
+    description: string;
+    keywords: string;
+  };
   nav: {
     works: string;
     videos: string;
@@ -45,13 +61,22 @@ export interface SiteContent {
     secondaryCta: string;
   };
   works: WorkItem[];
+  newsCategories?: {
+    all: string;
+    global: string;
+    interview: string;
+    note: string;
+    news: string;
+  };
   news: NewsItem[];
   academy: {
     title: string;
     description: string;
+    courses?: CourseItem[];
     highlights: string[];
     address: string;
     phones: string;
+    videoSubmitNote?: string;
   };
   videos: VideoItem[];
   about: {
@@ -64,6 +89,8 @@ export interface SiteContent {
     tiwall: string;
     aparat: string;
     instagram: string;
+    telegram?: string;
+    whatsappPhone?: string;
   };
 }
 
