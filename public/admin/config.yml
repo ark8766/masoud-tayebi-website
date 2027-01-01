@@ -1,0 +1,64 @@
+backend:
+  name: github
+  repo: ark8766/masoud-tayebi-website
+  branch: main
+
+media_folder: "public/images"
+public_folder: "/images"
+
+collections:
+  - name: "site_content"
+    label: "محتوای وب‌سایت (فارسی، انگلیسی، فرانسوی)"
+    files:
+      - label: "محتوای فارسی (FA)"
+        name: "fa"
+        file: "src/lib/data/fa.json"
+        fields:
+          - label: "نام و عنوان"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "عنوان کوچک بالا", name: "kicker", widget: "string" }
+              - { label: "نام کامل", name: "title", widget: "string" }
+              - { label: "زیرعنوان", name: "subtitle", widget: "text" }
+              - { label: "عکس اصلی", name: "portrait", widget: "image" }
+          - label: "درباره من"
+            name: "about"
+            widget: "object"
+            fields:
+              - { label: "عنوان بخش", name: "title", widget: "string" }
+              - { label: "متن بیوگرافی", name: "paragraphs", widget: "list", field: { label: "پاراگراف", name: "p", widget: "text" } }
+          - label: "آکادمی هنرهای نمایشی میزانسن"
+            name: "academy"
+            widget: "object"
+            fields:
+              - { label: "عنوان", name: "title", widget: "string" }
+              - { label: "معرفی", name: "description", widget: "text" }
+              - { label: "امکانات و دوره‌ها", name: "highlights", widget: "list", field: { label: "مورد", name: "item", widget: "string" } }
+              - { label: "نشانی", name: "address", widget: "string" }
+              - { label: "شماره‌های تماس", name: "phones", widget: "string" }
+          - label: "اخبار و دستاوردها"
+            name: "news"
+            widget: "list"
+            fields:
+              - { label: "عنوان خبر", name: "title", widget: "string" }
+              - { label: "تاریخ / سال", name: "date", widget: "string" }
+              - { label: "خلاصه خبر", name: "summary", widget: "text" }
+          - label: "ویدیوهای آپارات"
+            name: "videos"
+            widget: "list"
+            fields:
+              - { label: "عنوان ویدیو", name: "title", widget: "string" }
+              - { label: "شناسه آپارات (aparatId)", name: "aparatId", widget: "string" }
+              - { label: "سال / مکان اجرا", name: "meta", widget: "string" }
+              - { label: "توضیح کوتاه", name: "description", widget: "text" }
+      - label: "محتوای انگلیسی (EN)"
+        name: "en"
+        file: "src/lib/data/en.json"
+        fields:
+          - { label: "Hero", name: "hero", widget: "object", fields: [{ label: "Title", name: "title", widget: "string" }, { label: "Subtitle", name: "subtitle", widget: "text" }] }
+      - label: "محتوای فرانسوی (FR)"
+        name: "fr"
+        file: "src/lib/data/fr.json"
+        fields:
+          - { label: "Hero", name: "hero", widget: "object", fields: [{ label: "Titre", name: "title", widget: "string" }, { label: "Sous-titre", name: "subtitle", widget: "text" }] }

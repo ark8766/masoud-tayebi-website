@@ -1,0 +1,160 @@
+{
+  "lang": "en",
+  "dir": "ltr",
+  "nav": {
+    "works": "Selected Works",
+    "videos": "Videos",
+    "news": "News & Press",
+    "academy": "Mise-en-Scène Academy",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "hero": {
+    "kicker": "Theater Director • Playwright • University Lecturer",
+    "title": "Masoud Tayebi",
+    "subtitle": "Founder and Artistic Director of Mise-en-Scène Theater Group & Performing Arts Academy. Creator of internationally acclaimed adaptations archived at MIT Global Shakespeares.",
+    "portrait": "/images/masoud-portrait.jpg",
+    "primaryCta": "Watch Videos",
+    "secondaryCta": "Mise-en-Scène Academy"
+  },
+  "works": [
+    {
+      "title": "Hamlet the Murderer",
+      "year": "2025 – 2026",
+      "venue": "Mehregan Theater Hall (Tehran) & Ethos International Theater Festival (Turkey)",
+      "description": "Written and directed by Masoud Tayebi, staged in Tehran following its international showcase in Turkey.",
+      "image": "/images/masoud-portrait.jpg"
+    },
+    {
+      "title": "Ophelia",
+      "year": "2018 – 2022",
+      "venue": "City Theater of Tehran & International Festivals (Armenia, India, Tunisia, Sri Lanka)",
+      "description": "Archived in the MIT Global Shakespeares Video & Performance Archive; toured across four countries.",
+      "image": "/images/masoud-portrait.jpg"
+    },
+    {
+      "title": "Hamlet Syndrome",
+      "year": "2022",
+      "venue": "Molavi Theater Center",
+      "description": "Masoud Tayebi's second production indexed in the MIT Global Shakespeares Archive, exploring physical dramaturgy.",
+      "image": "/images/masoud-portrait.jpg"
+    },
+    {
+      "title": "Rosaline's Curse",
+      "year": "2023",
+      "venue": "Qashqai Hall (City Theater) & Shahrzad Theater Complex",
+      "description": "A contemporary stage reimagining focusing on female perspectives within classical tragedies.",
+      "image": "/images/masoud-portrait.jpg"
+    }
+  ],
+  "news": [
+    {
+      "title": "'Hamlet the Murderer' Staged in Tehran Following International Run in Turkey",
+      "date": "2025 – 2026",
+      "summary": "Written and directed by Masoud Tayebi, 'Hamlet the Murderer' returned to the Tehran stage at Mehregan Theater Hall after participating in Turkey's international theater festival."
+    },
+    {
+      "title": "Two Productions Indexed in MIT Global Shakespeares Archive",
+      "date": "International Recognition",
+      "summary": "Both 'Ophelia' and 'Hamlet Syndrome' are officially preserved in the MIT Global Shakespeares Archive, making Tayebi the first Iranian director with two archived works."
+    },
+    {
+      "title": "International Festival Tour of 'Ophelia' Across Four Countries",
+      "date": "World Tour",
+      "summary": "Produced by Mise-en-Scène Theater Group, 'Ophelia' was performed at international theater festivals in Armenia, India, Tunisia, and Sri Lanka."
+    },
+    {
+      "title": "Specialized Acting Workshops: 'Confronting the Role'",
+      "date": "Education & Pedagogy",
+      "summary": "Practical acting and script analysis workshops led by Masoud Tayebi at Mise-en-Scène Performing Arts Academy."
+    }
+  ],
+  "academy": {
+    "title": "Mise-en-Scène Performing Arts Academy & Theater Group",
+    "description": "Founded in 2003 by Masoud Tayebi, Mise-en-Scène Theater Group has produced over 33 stage plays and short films. The Mise-en-Scène Performing Arts Academy provides professional training in acting, directing, playwriting, and filmmaking.",
+    "highlights": [
+      "Over 33 stage productions and international festival performances since 2003",
+      "Specialized acting, directing, dramaturgy, and digital photography workshops",
+      "Two acoustic rehearsal studios equipped with professional lighting, sound, green screen, and projection",
+      "Dedicated publishing wing (Ideh-No Publications) and educational video series"
+    ],
+    "address": "No. 916, 2nd Floor, Corner of Sholevar Alley, South Kargar St., Enghelab Sq., Tehran, Iran",
+    "phones": "+98 21 6659 6153 | +98 21 6693 5297 | +98 902 256 6707"
+  },
+  "videos": [
+    {
+      "title": "Ophelia (Stage Performance)",
+      "aparatId": "woqcc8i",
+      "meta": "City Theater & International Tour • MIT Archived",
+      "description": "Excerpts from 'Ophelia', written and directed by Masoud Tayebi."
+    },
+    {
+      "title": "Hamlet Syndrome",
+      "aparatId": "r59nb3t",
+      "meta": "2022 • Molavi Theater Center",
+      "description": "Performance highlights from 'Hamlet Syndrome' at Molavi Theater."
+    },
+    {
+      "title": "When Hamlet Was Killed by Macbeth's Witches",
+      "aparatId": "f23k4yl",
+      "meta": "2017 • Iranian Artists Forum",
+      "description": "Stage production by Mise-en-Scène Theater Group."
+    },
+    {
+      "title": "Separation / Romeo / Juliet",
+      "aparatId": "Cz5h0",
+      "meta": "2018",
+      "description": "A contemporary adaptation of Shakespeare's tragedy directed by Masoud Tayebi."
+    },
+    {
+      "title": "Purgatory (Barzakh)",
+      "aparatId": "c7056mu",
+      "meta": "Fourth Wall Theater",
+      "description": "Performance clip from 'Purgatory' directed by Masoud Tayebi."
+    },
+    {
+      "title": "Battle of Galileo",
+      "aparatId": "y013525",
+      "meta": "2016 • Molavi Theater Center",
+      "description": "Stage excerpts from 'Battle of Galileo'."
+    },
+    {
+      "title": "Hamlet",
+      "aparatId": "w55970p",
+      "meta": "Molavi Theater Center",
+      "description": "Stage performance of Hamlet directed by Masoud Tayebi."
+    },
+    {
+      "title": "Don't Say Goodbye",
+      "aparatId": "y28iisi",
+      "meta": "Fajr International Theater Festival",
+      "description": "Archival footage from 'Don't Say Goodbye'."
+    },
+    {
+      "title": "The Eighth Trial (Khan-e Hashtom)",
+      "aparatId": "p358m79",
+      "meta": "2003 • Debut Production of Mise-en-Scène",
+      "description": "First stage production by Mise-en-Scène Theater Group."
+    },
+    {
+      "title": "Mise-en-Scène Rehearsal & Stage Archive",
+      "aparatId": "h67gyu4",
+      "meta": "Mise-en-Scène Video Archive",
+      "description": "Selected rehearsal and workshop footage."
+    }
+  ],
+  "about": {
+    "title": "About Masoud Tayebi",
+    "paragraphs": [
+      "Masoud Tayebi is an Iranian theater director, playwright, university lecturer, and the founder of Mise-en-Scène Theater Group and Performing Arts Academy. Since 2003, his work has focused on bold contemporary reinterpretations of classical world drama, particularly William Shakespeare.",
+      "His productions have been staged at major Iranian venues including the City Theater of Tehran and Molavi Theater Center, as well as international festivals in Turkey, Armenia, India, Tunisia, and Sri Lanka. Two of his works, 'Ophelia' and 'Hamlet Syndrome', are indexed in the MIT Global Shakespeares Archive."
+    ]
+  },
+  "contact": {
+    "title": "Contact & Bookings",
+    "subtitle": "For international festival invitations, artistic collaborations, or workshop inquiries at Mise-en-Scène Academy.",
+    "tiwall": "https://www.tiwall.com/masoudtayebi",
+    "aparat": "https://www.aparat.com/masoudtayebi_theater",
+    "instagram": "https://www.instagram.com/mizansenacademy/"
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "lang": "fr",
+  "dir": "ltr",
+  "nav": {
+    "works": "Œuvres choisies",
+    "videos": "Vidéos",
+    "news": "Actualités",
+    "academy": "Académie Mise-en-Scène",
+    "about": "À propos",
+    "contact": "Contact"
+  },
+  "hero": {
+    "kicker": "Metteur en scène • Dramaturge • Enseignant universitaire",
+    "title": "Masoud Tayebi",
+    "subtitle": "Fondateur et directeur artistique de la troupe de théâtre et de l'Académie des arts de la scène Mise-en-Scène. Ses créations sont archivées dans MIT Global Shakespeares.",
+    "portrait": "/images/masoud-portrait.jpg",
+    "primaryCta": "Voir les vidéos",
+    "secondaryCta": "Académie Mise-en-Scène"
+  },
+  "works": [
+    {
+      "title": "Hamlet le Meurtrier",
+      "year": "2025 – 2026",
+      "venue": "Salle Mehregan (Téhéran) & Festival International d'Ethos (Turquie)",
+      "description": "Écrit et mis en scène par Masoud Tayebi, présenté à Téhéran après sa tournée en Turquie.",
+      "image": "/images/masoud-portrait.jpg"
+    },
+    {
+      "title": "Ophélie (Ophelia)",
+      "year": "2018 – 2022",
+      "venue": "Théâtre de la Ville de Téhéran & Festivals Internationaux (Arménie, Inde, Tunisie, Sri Lanka)",
+      "description": "Archivé dans MIT Global Shakespeares ; présenté dans quatre pays.",
+      "image": "/images/masoud-portrait.jpg"
+    },
+    {
+      "title": "Le Syndrome d'Hamlet",
+      "year": "2022",
+      "venue": "Centre théâtral Molavi",
+      "description": "Deuxième œuvre de Masoud Tayebi indexée dans les archives MIT Global Shakespeares.",
+      "image": "/images/masoud-portrait.jpg"
+    },
+    {
+      "title": "La Malédiction de Rosaline",
+      "year": "2023",
+      "venue": "Théâtre de la Ville (Salle Qashqai) & Complexe Shahrzad",
+      "description": "Une relecture scénique contemporaine centrée sur les figures féminines des tragédies classiques.",
+      "image": "/images/masoud-portrait.jpg"
+    }
+  ],
+  "news": [
+    {
+      "title": "« Hamlet le Meurtrier » à Téhéran après le Festival International en Turquie",
+      "date": "2025 – 2026",
+      "summary": "Après sa participation au festival international de théâtre en Turquie, la pièce écrite et mise en scène par Masoud Tayebi a été jouée à la salle Mehregan de Téhéran."
+    },
+    {
+      "title": "Deux spectacles archivés dans MIT Global Shakespeares",
+      "date": "Reconnaissance internationale",
+      "summary": "« Ophélie » et « Le Syndrome d'Hamlet » figurent dans les archives mondiales Shakespeare du MIT, faisant de Masoud Tayebi le premier metteur en scène iranien à y compter deux œuvres."
+    },
+    {
+      "title": "Tournée internationale d'« Ophélie » dans quatre pays",
+      "date": "Tournée mondiale",
+      "summary": "La création de la troupe Mise-en-Scène a été présentée en Arménie, en Inde, en Tunisie et au Sri Lanka."
+    },
+    {
+      "title": "Ateliers spécialisés de jeu d'acteur",
+      "date": "Formation artistique",
+      "summary": "Ateliers pratiques dirigés par Masoud Tayebi au sein de l'Académie des arts de la scène Mise-en-Scène."
+    }
+  ],
+  "academy": {
+    "title": "Académie des arts de la scène et troupe Mise-en-Scène",
+    "description": "Fondée en 2003 par Masoud Tayebi, la troupe Mise-en-Scène a produit plus de 33 spectacles et courts-métrages. L'Académie forme les artistes aux métiers du jeu d'acteur, de la mise en scène, de la dramaturgie et du cinéma.",
+    "highlights": [
+      "Plus de 33 créations scéniques et participations internationales depuis 2003",
+      "Ateliers professionnels de jeu d'acteur, mise en scène et photographie numérique",
+      "Deux studios de répétition acoustiques équipés (lumière, son, fond vert, projection)",
+      "Maison d'édition spécialisée (Éditions Ideh-No) et séries éducatives"
+    ],
+    "address": "N° 916, 2e étage, angle de l'allée Sholevar, rue Kargar Sud, Place Enghelab, Téhéran, Iran",
+    "phones": "+98 21 6659 6153 | +98 21 6693 5297 | +98 902 256 6707"
+  },
+  "videos": [
+    {
+      "title": "Ophélie (Spectacle)",
+      "aparatId": "woqcc8i",
+      "meta": "Théâtre de la Ville & Tournée internationale • Archives MIT",
+      "description": "Extraits d'« Ophélie », écrit et mis en scène par Masoud Tayebi."
+    },
+    {
+      "title": "Le Syndrome d'Hamlet",
+      "aparatId": "r59nb3t",
+      "meta": "2022 • Centre théâtral Molavi",
+      "description": "Extraits de la représentation au Théâtre Molavi."
+    },
+    {
+      "title": "Quand Hamlet fut tué par les sorcières de Macbeth",
+      "aparatId": "f23k4yl",
+      "meta": "2017 • Maison des Artistes d'Iran",
+      "description": "Création de la troupe Mise-en-Scène."
+    },
+    {
+      "title": "Séparation / Roméo / Juliette",
+      "aparatId": "Cz5h0",
+      "meta": "2018",
+      "description": "Adaptation contemporaine mise en scène par Masoud Tayebi."
+    },
+    {
+      "title": "Purgatoire (Barzakh)",
+      "aparatId": "c7056mu",
+      "meta": "Théâtre du Quatrième Mur",
+      "description": "Extrait du spectacle « Purgatoire »."
+    },
+    {
+      "title": "La Bataille de Galilée",
+      "aparatId": "y013525",
+      "meta": "2016 • Centre théâtral Molavi",
+      "description": "Extraits scéniques de « La Bataille de Galilée »."
+    },
+    {
+      "title": "Hamlet",
+      "aparatId": "w55970p",
+      "meta": "Centre théâtral Molavi",
+      "description": "Mise en scène d'Hamlet par Masoud Tayebi."
+    },
+    {
+      "title": "Ne dis pas adieu",
+      "aparatId": "y28iisi",
+      "meta": "Festival international de théâtre Fajr",
+      "description": "Images d'archives du spectacle."
+    },
+    {
+      "title": "La Huitième Épreuve",
+      "aparatId": "p358m79",
+      "meta": "2003 • Première création de Mise-en-Scène",
+      "description": "Première œuvre scénique de la troupe Mise-en-Scène."
+    },
+    {
+      "title": "Archives de répétitions Mise-en-Scène",
+      "aparatId": "h67gyu4",
+      "meta": "Archives vidéo Mise-en-Scène",
+      "description": "Extraits d'ateliers et de répétitions."
+    }
+  ],
+  "about": {
+    "title": "À propos de Masoud Tayebi",
+    "paragraphs": [
+      "Masoud Tayebi est metteur en scène de théâtre, dramaturge, enseignant universitaire et fondateur de la troupe et de l'Académie des arts de la scène Mise-en-Scène. Depuis 2003, son travail explore des relectures contemporaines des grands textes classiques, notamment l'œuvre de William Shakespeare.",
+      "Ses créations ont été présentées sur les principales scènes iraniennes ainsi que dans des festivals internationaux en Turquie, en Arménie, en Inde, en Tunisie et au Sri Lanka. Deux de ses spectacles sont archivés dans MIT Global Shakespeares."
+    ]
+  },
+  "contact": {
+    "title": "Contact & Collaborations",
+    "subtitle": "Pour toute invitation à des festivals internationaux, collaboration artistique ou inscription à l'Académie Mise-en-Scène.",
+    "tiwall": "https://www.tiwall.com/masoudtayebi",
+    "aparat": "https://www.aparat.com/masoudtayebi_theater",
+    "instagram": "https://www.instagram.com/mizansenacademy/"
+  }
+}
