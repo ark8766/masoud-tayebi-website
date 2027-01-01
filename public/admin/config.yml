@@ -3,7 +3,7 @@ backend:
   repo: ark8766/masoud-tayebi-website
   branch: main
   base_url: https://masoud-tayebi-website.ark8766tester.workers.dev
-
+  auth_endpoint: api/auth
 media_folder: "public/images"
 public_folder: "/images"
 
