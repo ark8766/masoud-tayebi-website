@@ -4,186 +4,650 @@ backend:
   branch: main
   base_url: https://masoud-tayebi-website.ark8766tester.workers.dev
   auth_endpoint: api/auth
-media_folder: "public/images"
-public_folder: "/images"
-
+media_folder: public/images
+public_folder: /images
 collections:
-  - name: "content"
-    label: "محتوای وب‌سایت (Website Content)"
-    files:
-      - name: "fa"
-        label: "نسخه فارسی (Persian)"
-        file: "src/lib/data/fa.json"
+- name: content
+  label: محتوای وب‌سایت (Website Content)
+  files:
+  - name: fa
+    label: نسخه فارسی (Persian)
+    file: src/lib/data/fa.json
+    fields:
+    - label: Locale
+      name: lang
+      widget: hidden
+      default: fa
+    - label: Direction
+      name: dir
+      widget: hidden
+      default: rtl
+    - label: عنوان صفحه (SEO Title)
+      name: metaTitle
+      widget: string
+    - label: توضیحات سئو (SEO Description)
+      name: metaDescription
+      widget: text
+    - label: SEO keywords / کلیدواژه‌ها
+      name: metaKeywords
+      widget: list
+      field:
+        label: Item
+        name: item
+        widget: string
+    - label: Navigation / منو
+      name: nav
+      widget: object
+      fields:
+      - label: Works
+        name: works
+        widget: string
+      - label: Videos
+        name: videos
+        widget: string
+      - label: News
+        name: news
+        widget: string
+      - label: Academy
+        name: academy
+        widget: string
+      - label: About
+        name: about
+        widget: string
+      - label: Contact
+        name: contact
+        widget: string
+    - label: بخش معرفی (Hero)
+      name: hero
+      widget: object
+      fields:
+      - label: عنوان شغلی
+        name: kicker
+        widget: string
+      - label: نام کامل
+        name: title
+        widget: string
+      - label: معرفی کوتاه
+        name: subtitle
+        widget: text
+      - label: تصویر پرتره
+        name: portrait
+        widget: image
+      - label: Primary button label
+        name: primaryCta
+        widget: string
+      - label: Secondary button label
+        name: secondaryCta
+        widget: string
+    - label: آثار منتخب (Works)
+      name: works
+      widget: list
+      fields:
+      - label: عنوان اثر
+        name: title
+        widget: string
+      - label: سال اجرا
+        name: year
+        widget: string
+      - label: سالن / مکان اجرا
+        name: venue
+        widget: string
+      - label: توضیحات
+        name: description
+        widget: text
+    - label: ویدیوهای آپارات (Videos)
+      name: videos
+      widget: list
+      fields:
+      - label: عنوان ویدیو
+        name: title
+        widget: string
+      - label: کد ویدیوی آپارات (Aparat ID)
+        name: aparatId
+        widget: string
+      - label: Video meta / اطلاعات ویدیو / Informations
+        name: meta
+        widget: string
+      - label: Description / توضیحات
+        name: description
+        widget: text
+    - label: اخبار و دستاوردها (News)
+      name: news
+      widget: list
+      fields:
+      - label: Category / دسته‌بندی / Catégorie
+        name: category
+        widget: select
+        options: &id001
+        - label: Global achievements / دستاوردهای جهانی / Réalisations internationales
+          value: global
+        - label: Interviews / گفت‌وگوها / Entretiens
+          value: interviews
+        - label: Director’s notes / یادداشت‌ها / Notes
+          value: notes
+        - label: Performance news / اخبار اجراها / Spectacles
+          value: performances
+      - label: عنوان خبر
+        name: title
+        widget: string
+      - label: تاریخ / دسته‌بندی
+        name: date
+        widget: string
+      - label: متن خبر
+        name: summary
+        widget: text
+      - label: Source name / منبع
+        name: source
+        widget: string
+        required: false
+      - label: Source URL / لینک
+        name: url
+        widget: string
+        required: false
+    - label: آکادمی و گروه تئاتر میزانسن (Academy)
+      name: academy
+      widget: object
+      fields:
+      - label: عنوان بخش
+        name: title
+        widget: string
+      - label: توضیحات
+        name: description
+        widget: text
+      - label: ویژگی‌ها و دوره‌ها
+        name: highlights
+        widget: list
+        field:
+          label: مورد
+          name: item
+          widget: string
+      - label: نشانی
+        name: address
+        widget: string
+      - label: شماره‌های تماس
+        name: phones
+        widget: string
+      - label: Courses / دوره‌ها / Formations
+        name: courses
+        widget: list
         fields:
-          - { label: "عنوان صفحه (SEO Title)", name: "metaTitle", widget: "string" }
-          - { label: "توضیحات سئو (SEO Description)", name: "metaDescription", widget: "text" }
-          - label: "بخش معرفی (Hero)"
-            name: "hero"
-            widget: "object"
-            fields:
-              - { label: "عنوان شغلی", name: "kicker", widget: "string" }
-              - { label: "نام کامل", name: "title", widget: "string" }
-              - { label: "معرفی کوتاه", name: "subtitle", widget: "text" }
-              - { label: "تصویر پرتره", name: "image", widget: "image" }
-          - label: "آثار منتخب (Works)"
-            name: "works"
-            widget: "list"
-            fields:
-              - { label: "عنوان اثر", name: "title", widget: "string" }
-              - { label: "سال اجرا", name: "year", widget: "string" }
-              - { label: "سالن / مکان اجرا", name: "venue", widget: "string" }
-              - { label: "توضیحات", name: "description", widget: "text" }
-              - { label: "تصویر اثر", name: "image", widget: "image" }
-          - label: "ویدیوهای آپارات (Videos)"
-            name: "videos"
-            widget: "list"
-            fields:
-              - { label: "عنوان ویدیو", name: "title", widget: "string" }
-              - { label: "کد ویدیوی آپارات (Aparat ID)", name: "aparatId", widget: "string" }
-              - { label: "توضیح کوتاه", name: "caption", widget: "string" }
-          - label: "اخبار و دستاوردها (News)"
-            name: "news"
-            widget: "list"
-            fields:
-              - { label: "عنوان خبر", name: "title", widget: "string" }
-              - { label: "تاریخ / دسته‌بندی", name: "date", widget: "string" }
-              - { label: "متن خبر", name: "summary", widget: "text" }
-          - label: "آکادمی و گروه تئاتر میزانسن (Academy)"
-            name: "academy"
-            widget: "object"
-            fields:
-              - { label: "عنوان بخش", name: "title", widget: "string" }
-              - { label: "توضیحات", name: "description", widget: "text" }
-              - label: "ویژگی‌ها و دوره‌ها"
-                name: "highlights"
-                widget: "list"
-                field: { label: "مورد", name: "item", widget: "string" }
-              - { label: "نشانی", name: "address", widget: "string" }
-              - { label: "شماره‌های تماس", name: "phones", widget: "string" }
-          - label: "درباره مسعود طیبی (About)"
-            name: "about"
-            widget: "object"
-            fields:
-              - { label: "عنوان بخش", name: "title", widget: "string" }
-              - label: "پاراگراف‌ها"
-                name: "paragraphs"
-                widget: "list"
-                field: { label: "متن پاراگراف", name: "paragraph", widget: "text" }
-
-      - name: "en"
-        label: "نسخه انگلیسی (English)"
-        file: "src/lib/data/en.json"
+        - label: Course title / عنوان
+          name: title
+          widget: string
+        - label: Instructor or duration / مدرس یا مدت
+          name: meta
+          widget: string
+        - label: Description / توضیحات
+          name: description
+          widget: text
+        - label: Course URL / لینک دوره
+          name: url
+          widget: string
+          required: false
+      - label: Video submissions / ارسال فیلم
+        name: submission
+        widget: text
+    - label: درباره مسعود طیبی (About)
+      name: about
+      widget: object
+      fields:
+      - label: عنوان بخش
+        name: title
+        widget: string
+      - label: پاراگراف‌ها
+        name: paragraphs
+        widget: list
+        field:
+          label: متن پاراگراف
+          name: paragraph
+          widget: text
+    - label: Contact / تماس
+      name: contact
+      widget: object
+      fields:
+      - label: Title
+        name: title
+        widget: string
+      - label: Subtitle
+        name: subtitle
+        widget: text
+      - label: Tiwall link
+        name: tiwall
+        widget: string
+      - label: Aparat link
+        name: aparat
+        widget: string
+      - label: Instagram link
+        name: instagram
+        widget: string
+      - label: Telegram link
+        name: telegram
+        widget: string
+      - label: Phone (international format)
+        name: phone
+        widget: string
+      - label: WhatsApp link
+        name: whatsapp
+        widget: string
+  - name: en
+    label: نسخه انگلیسی (English)
+    file: src/lib/data/en.json
+    fields:
+    - label: Locale
+      name: lang
+      widget: hidden
+      default: en
+    - label: Direction
+      name: dir
+      widget: hidden
+      default: ltr
+    - label: SEO Title
+      name: metaTitle
+      widget: string
+    - label: SEO Description
+      name: metaDescription
+      widget: text
+    - label: SEO keywords / کلیدواژه‌ها
+      name: metaKeywords
+      widget: list
+      field:
+        label: Item
+        name: item
+        widget: string
+    - label: Navigation / منو
+      name: nav
+      widget: object
+      fields:
+      - label: Works
+        name: works
+        widget: string
+      - label: Videos
+        name: videos
+        widget: string
+      - label: News
+        name: news
+        widget: string
+      - label: Academy
+        name: academy
+        widget: string
+      - label: About
+        name: about
+        widget: string
+      - label: Contact
+        name: contact
+        widget: string
+    - label: Hero Section
+      name: hero
+      widget: object
+      fields:
+      - label: Kicker
+        name: kicker
+        widget: string
+      - label: Full Name
+        name: title
+        widget: string
+      - label: Subtitle
+        name: subtitle
+        widget: text
+      - label: Portrait Image
+        name: portrait
+        widget: image
+      - label: Primary button label
+        name: primaryCta
+        widget: string
+      - label: Secondary button label
+        name: secondaryCta
+        widget: string
+    - label: Selected Works
+      name: works
+      widget: list
+      fields:
+      - label: Title
+        name: title
+        widget: string
+      - label: Year
+        name: year
+        widget: string
+      - label: Venue
+        name: venue
+        widget: string
+      - label: Description
+        name: description
+        widget: text
+    - label: Videos
+      name: videos
+      widget: list
+      fields:
+      - label: Title
+        name: title
+        widget: string
+      - label: Aparat ID
+        name: aparatId
+        widget: string
+      - label: Video meta / اطلاعات ویدیو / Informations
+        name: meta
+        widget: string
+      - label: Description / توضیحات
+        name: description
+        widget: text
+    - label: News & Highlights
+      name: news
+      widget: list
+      fields:
+      - label: Category / دسته‌بندی / Catégorie
+        name: category
+        widget: select
+        options: *id001
+      - label: Title
+        name: title
+        widget: string
+      - label: Date / Tag
+        name: date
+        widget: string
+      - label: Summary
+        name: summary
+        widget: text
+      - label: Source name / منبع
+        name: source
+        widget: string
+        required: false
+      - label: Source URL / لینک
+        name: url
+        widget: string
+        required: false
+    - label: Mise-en-Scène Academy
+      name: academy
+      widget: object
+      fields:
+      - label: Title
+        name: title
+        widget: string
+      - label: Description
+        name: description
+        widget: text
+      - label: Highlights
+        name: highlights
+        widget: list
+        field:
+          label: Item
+          name: item
+          widget: string
+      - label: Address
+        name: address
+        widget: string
+      - label: Phones
+        name: phones
+        widget: string
+      - label: Courses / دوره‌ها / Formations
+        name: courses
+        widget: list
         fields:
-          - { label: "SEO Title", name: "metaTitle", widget: "string" }
-          - { label: "SEO Description", name: "metaDescription", widget: "text" }
-          - label: "Hero Section"
-            name: "hero"
-            widget: "object"
-            fields:
-              - { label: "Kicker", name: "kicker", widget: "string" }
-              - { label: "Full Name", name: "title", widget: "string" }
-              - { label: "Subtitle", name: "subtitle", widget: "text" }
-              - { label: "Portrait Image", name: "image", widget: "image" }
-          - label: "Selected Works"
-            name: "works"
-            widget: "list"
-            fields:
-              - { label: "Title", name: "title", widget: "string" }
-              - { label: "Year", name: "year", widget: "string" }
-              - { label: "Venue", name: "venue", widget: "string" }
-              - { label: "Description", name: "description", widget: "text" }
-              - { label: "Image", name: "image", widget: "image" }
-          - label: "Videos"
-            name: "videos"
-            widget: "list"
-            fields:
-              - { label: "Title", name: "title", widget: "string" }
-              - { label: "Aparat ID", name: "aparatId", widget: "string" }
-              - { label: "Caption", name: "caption", widget: "string" }
-          - label: "News & Highlights"
-            name: "news"
-            widget: "list"
-            fields:
-              - { label: "Title", name: "title", widget: "string" }
-              - { label: "Date / Tag", name: "date", widget: "string" }
-              - { label: "Summary", name: "summary", widget: "text" }
-          - label: "Mise-en-Scène Academy"
-            name: "academy"
-            widget: "object"
-            fields:
-              - { label: "Title", name: "title", widget: "string" }
-              - { label: "Description", name: "description", widget: "text" }
-              - label: "Highlights"
-                name: "highlights"
-                widget: "list"
-                field: { label: "Item", name: "item", widget: "string" }
-              - { label: "Address", name: "address", widget: "string" }
-              - { label: "Phones", name: "phones", widget: "string" }
-          - label: "About"
-            name: "about"
-            widget: "object"
-            fields:
-              - { label: "Title", name: "title", widget: "string" }
-              - label: "Paragraphs"
-                name: "paragraphs"
-                widget: "list"
-                field: { label: "Paragraph", name: "paragraph", widget: "text" }
-
-      - name: "fr"
-        label: "نسخه فرانسوی (Français)"
-        file: "src/lib/data/fr.json"
+        - label: Course title / عنوان
+          name: title
+          widget: string
+        - label: Instructor or duration / مدرس یا مدت
+          name: meta
+          widget: string
+        - label: Description / توضیحات
+          name: description
+          widget: text
+        - label: Course URL / لینک دوره
+          name: url
+          widget: string
+          required: false
+      - label: Video submissions / ارسال فیلم
+        name: submission
+        widget: text
+    - label: About
+      name: about
+      widget: object
+      fields:
+      - label: Title
+        name: title
+        widget: string
+      - label: Paragraphs
+        name: paragraphs
+        widget: list
+        field:
+          label: Paragraph
+          name: paragraph
+          widget: text
+    - label: Contact / تماس
+      name: contact
+      widget: object
+      fields:
+      - label: Title
+        name: title
+        widget: string
+      - label: Subtitle
+        name: subtitle
+        widget: text
+      - label: Tiwall link
+        name: tiwall
+        widget: string
+      - label: Aparat link
+        name: aparat
+        widget: string
+      - label: Instagram link
+        name: instagram
+        widget: string
+      - label: Telegram link
+        name: telegram
+        widget: string
+      - label: Phone (international format)
+        name: phone
+        widget: string
+      - label: WhatsApp link
+        name: whatsapp
+        widget: string
+  - name: fr
+    label: نسخه فرانسوی (Français)
+    file: src/lib/data/fr.json
+    fields:
+    - label: Locale
+      name: lang
+      widget: hidden
+      default: fr
+    - label: Direction
+      name: dir
+      widget: hidden
+      default: ltr
+    - label: Titre SEO
+      name: metaTitle
+      widget: string
+    - label: Description SEO
+      name: metaDescription
+      widget: text
+    - label: SEO keywords / کلیدواژه‌ها
+      name: metaKeywords
+      widget: list
+      field:
+        label: Item
+        name: item
+        widget: string
+    - label: Navigation / منو
+      name: nav
+      widget: object
+      fields:
+      - label: Works
+        name: works
+        widget: string
+      - label: Videos
+        name: videos
+        widget: string
+      - label: News
+        name: news
+        widget: string
+      - label: Academy
+        name: academy
+        widget: string
+      - label: About
+        name: about
+        widget: string
+      - label: Contact
+        name: contact
+        widget: string
+    - label: Section Héro
+      name: hero
+      widget: object
+      fields:
+      - label: Sous-titre métier
+        name: kicker
+        widget: string
+      - label: Nom complet
+        name: title
+        widget: string
+      - label: Présentation
+        name: subtitle
+        widget: text
+      - label: Portrait
+        name: portrait
+        widget: image
+      - label: Primary button label
+        name: primaryCta
+        widget: string
+      - label: Secondary button label
+        name: secondaryCta
+        widget: string
+    - label: Œuvres choisies
+      name: works
+      widget: list
+      fields:
+      - label: Titre
+        name: title
+        widget: string
+      - label: Année
+        name: year
+        widget: string
+      - label: Lieu
+        name: venue
+        widget: string
+      - label: Description
+        name: description
+        widget: text
+    - label: Vidéos
+      name: videos
+      widget: list
+      fields:
+      - label: Titre
+        name: title
+        widget: string
+      - label: ID Aparat
+        name: aparatId
+        widget: string
+      - label: Video meta / اطلاعات ویدیو / Informations
+        name: meta
+        widget: string
+      - label: Description / توضیحات
+        name: description
+        widget: text
+    - label: Actualités
+      name: news
+      widget: list
+      fields:
+      - label: Category / دسته‌بندی / Catégorie
+        name: category
+        widget: select
+        options: *id001
+      - label: Titre
+        name: title
+        widget: string
+      - label: Date / Catégorie
+        name: date
+        widget: string
+      - label: Résumé
+        name: summary
+        widget: text
+      - label: Source name / منبع
+        name: source
+        widget: string
+        required: false
+      - label: Source URL / لینک
+        name: url
+        widget: string
+        required: false
+    - label: Académie Mise-en-Scène
+      name: academy
+      widget: object
+      fields:
+      - label: Titre
+        name: title
+        widget: string
+      - label: Description
+        name: description
+        widget: text
+      - label: Points forts
+        name: highlights
+        widget: list
+        field:
+          label: Élément
+          name: item
+          widget: string
+      - label: Adresse
+        name: address
+        widget: string
+      - label: Téléphones
+        name: phones
+        widget: string
+      - label: Courses / دوره‌ها / Formations
+        name: courses
+        widget: list
         fields:
-          - { label: "Titre SEO", name: "metaTitle", widget: "string" }
-          - { label: "Description SEO", name: "metaDescription", widget: "text" }
-          - label: "Section Héro"
-            name: "hero"
-            widget: "object"
-            fields:
-              - { label: "Sous-titre métier", name: "kicker", widget: "string" }
-              - { label: "Nom complet", name: "title", widget: "string" }
-              - { label: "Présentation", name: "subtitle", widget: "text" }
-              - { label: "Portrait", name: "image", widget: "image" }
-          - label: "Œuvres choisies"
-            name: "works"
-            widget: "list"
-            fields:
-              - { label: "Titre", name: "title", widget: "string" }
-              - { label: "Année", name: "year", widget: "string" }
-              - { label: "Lieu", name: "venue", widget: "string" }
-              - { label: "Description", name: "description", widget: "text" }
-              - { label: "Image", name: "image", widget: "image" }
-          - label: "Vidéos"
-            name: "videos"
-            widget: "list"
-            fields:
-              - { label: "Titre", name: "title", widget: "string" }
-              - { label: "ID Aparat", name: "aparatId", widget: "string" }
-              - { label: "Légende", name: "caption", widget: "string" }
-          - label: "Actualités"
-            name: "news"
-            widget: "list"
-            fields:
-              - { label: "Titre", name: "title", widget: "string" }
-              - { label: "Date / Catégorie", name: "date", widget: "string" }
-              - { label: "Résumé", name: "summary", widget: "text" }
-          - label: "Académie Mise-en-Scène"
-            name: "academy"
-            widget: "object"
-            fields:
-              - { label: "Titre", name: "title", widget: "string" }
-              - { label: "Description", name: "description", widget: "text" }
-              - label: "Points forts"
-                name: "highlights"
-                widget: "list"
-                field: { label: "Élément", name: "item", widget: "string" }
-              - { label: "Adresse", name: "address", widget: "string" }
-              - { label: "Téléphones", name: "phones", widget: "string" }
-          - label: "À propos"
-            name: "about"
-            widget: "object"
-            fields:
-              - { label: "Titre", name: "title", widget: "string" }
-              - label: "Paragraphes"
-                name: "paragraphs"
-                widget: "list"
-                field: { label: "Paragraphe", name: "paragraph", widget: "text" }
+        - label: Course title / عنوان
+          name: title
+          widget: string
+        - label: Instructor or duration / مدرس یا مدت
+          name: meta
+          widget: string
+        - label: Description / توضیحات
+          name: description
+          widget: text
+        - label: Course URL / لینک دوره
+          name: url
+          widget: string
+          required: false
+      - label: Video submissions / ارسال فیلم
+        name: submission
+        widget: text
+    - label: À propos
+      name: about
+      widget: object
+      fields:
+      - label: Titre
+        name: title
+        widget: string
+      - label: Paragraphes
+        name: paragraphs
+        widget: list
+        field:
+          label: Paragraphe
+          name: paragraph
+          widget: text
+    - label: Contact / تماس
+      name: contact
+      widget: object
+      fields:
+      - label: Title
+        name: title
+        widget: string
+      - label: Subtitle
+        name: subtitle
+        widget: text
+      - label: Tiwall link
+        name: tiwall
+        widget: string
+      - label: Aparat link
+        name: aparat
+        widget: string
+      - label: Instagram link
+        name: instagram
+        widget: string
+      - label: Telegram link
+        name: telegram
+        widget: string
+      - label: Phone (international format)
+        name: phone
+        widget: string
+      - label: WhatsApp link
+        name: whatsapp
+        widget: string

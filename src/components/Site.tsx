@@ -1,59 +1,45 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import type { SiteContent, Locale } from "@/lib/content";
+import type { SiteContent, Locale, NewsFilter } from "@/lib/content";
+import { newsCategories, uiLabels, formatSubmissionPhone } from "@/lib/content";
 
 export default function Site({ content }: { content: SiteContent }) {
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
-  const [activeCat, setActiveCat] = useState<string>("all");
+  const [newsFilter, setNewsFilter] = useState<NewsFilter>("all");
+  const labels = uiLabels[content.lang];
+  const filters: NewsFilter[] = ["all", ...newsCategories];
+  const visibleNews = content.news.filter((item) => newsFilter === "all" || item.category === newsFilter);
+  const submissionPhone = formatSubmissionPhone(content.lang, content.contact.phone);
 
+  useEffect(() => {
+    document.documentElement.lang = content.lang;
+    document.documentElement.dir = content.dir;
+    setNewsFilter("all");
+  }, [content.lang, content.dir]);
+
+  useEffect(() => {
+    if (!lightboxImage) return;
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setLightboxImage(null);
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [lightboxImage]);
   const locales: { code: Locale; label: string }[] = [
     { code: "fa", label: "فارسی" },
     { code: "en", label: "EN" },
     { code: "fr", label: "FR" },
   ];
 
-  const filteredNews =
-    activeCat === "all"
-      ? content.news
-      : content.news.filter((item) => item.category === activeCat);
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: "مسعود طیبی",
-    alternateName: "Masoud Tayebi",
-    jobTitle: content.hero.kicker,
-    worksFor: {
-      "@type": "EducationalOrganization",
-      name: content.academy.title,
-      address: content.academy.address,
-      telephone: content.contact.whatsappPhone || "+989213834995",
-      sameAs: [
-        content.contact.instagram,
-        content.contact.telegram,
-        content.contact.tiwall,
-      ].filter(Boolean),
-    },
-    sameAs: [
-      content.contact.tiwall,
-      content.contact.aparat,
-      content.contact.instagram,
-      content.contact.telegram,
-    ].filter(Boolean),
-  };
-
   return (
     <div dir={content.dir} lang={content.lang} className="site-wrapper">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-
       <header className="site-header">
         <div className="container header-inner">
-          <a href="#top" className="brand">{content.hero.title}</a>
+          <a href="#top" className="brand">
+            {content.hero.title}
+          </a>
           <nav className="main-nav">
             <a href="#works">{content.nav.works}</a>
             <a href="#videos">{content.nav.videos}</a>
@@ -68,6 +54,8 @@ export default function Site({ content }: { content: SiteContent }) {
                 key={loc.code}
                 href={`/${loc.code}`}
                 className={`lang-btn ${content.lang === loc.code ? "active" : ""}`}
+                aria-current={content.lang === loc.code ? "page" : undefined}
+                lang={loc.code}
               >
                 {loc.label}
               </Link>
@@ -84,19 +72,27 @@ export default function Site({ content }: { content: SiteContent }) {
               <h1>{content.hero.title}</h1>
               <p className="subtitle">{content.hero.subtitle}</p>
               <div className="hero-actions">
-                <a href="#videos" className="btn btn-primary">{content.hero.primaryCta}</a>
-                <a href="#academy" className="btn btn-secondary">{content.hero.secondaryCta}</a>
+                <a href="#videos" className="btn btn-primary">
+                  {content.hero.primaryCta}
+                </a>
+                <a href="#academy" className="btn btn-secondary">
+                  {content.hero.secondaryCta}
+                </a>
               </div>
             </div>
             <div className="hero-media">
-              <div
+              <button
+                type="button"
                 className="portrait-frame"
                 onClick={() => setLightboxImage(content.hero.portrait)}
-                role="button"
-                tabIndex={0}
+                aria-label={labels.portraitZoom}
               >
-                <img src={content.hero.portrait} alt={content.hero.title} className="portrait-img" />
-              </div>
+                <img
+                  src={content.hero.portrait}
+                  alt={content.hero.title}
+                  className="portrait-img"
+                />
+              </button>
             </div>
           </div>
         </section>
@@ -106,31 +102,17 @@ export default function Site({ content }: { content: SiteContent }) {
             <h2 className="section-title">{content.nav.works}</h2>
             <div className="cards-grid">
               {content.works.map((work, idx) => (
-                <article key={idx} className="card">
-                  {work.image ? (
-                    <div
-                      className="card-image-wrap"
-                      onClick={() => setLightboxImage(work.image!)}
-                      role="button"
-                      tabIndex={0}
-                    >
-                      <img src={work.image} alt={work.title} />
+                <article key={work.title} className="card work-card">
+                  <div className={`work-poster work-poster-${idx % 4}`}>
+                    <div className="poster-top">
+                      <span className="poster-number">{String(idx + 1).padStart(2, "0")}</span>
+                      <span className="poster-year">{work.year}</span>
                     </div>
-                  ) : (
-                    <div
-                      style={{
-                        padding: "26px 20px",
-                        background: "linear-gradient(135deg, rgba(199,168,117,0.16), rgba(23,23,21,0.95))",
-                        borderBottom: "1px solid rgba(255,255,255,0.08)",
-                      }}
-                    >
-                      <span style={{ fontSize: "0.75rem", opacity: 0.7 }}>0{idx + 1} / THEATRE</span>
-                      <h3 style={{ marginTop: "8px", marginBottom: 0 }}>{work.title}</h3>
-                    </div>
-                  )}
+                    <h3>{work.title}</h3>
+                    <div className="poster-rule" aria-hidden="true" />
+                  </div>
                   <div className="card-body">
-                    <span className="card-meta">{work.year} • {work.venue}</span>
-                    {work.image && <h3>{work.title}</h3>}
+                    <span className="card-meta">{work.venue}</span>
                     <p>{work.description}</p>
                   </div>
                 </article>
@@ -147,7 +129,7 @@ export default function Site({ content }: { content: SiteContent }) {
                 <article key={idx} className="video-card">
                   <div className="video-embed">
                     <iframe
-                      src={`https://aparat.com{video.aparatId}/vt/frame`}
+                      src={`https://www.aparat.com/video/video/embed/videohash/${video.aparatId}/vt/frame`}
                       title={video.title}
                       allowFullScreen
                       loading="lazy"
@@ -167,41 +149,39 @@ export default function Site({ content }: { content: SiteContent }) {
         <section id="news" className="section">
           <div className="container">
             <h2 className="section-title">{content.nav.news}</h2>
-            {content.newsCategories && (
-              <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginBottom: "24px" }}>
-                {(["all", "global", "interview", "note", "news"] as const).map((cat) => (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setActiveCat(cat)}
-                    className={`lang-btn ${activeCat === cat ? "active" : ""}`}
-                    style={{ cursor: "pointer", padding: "8px 14px" }}
-                  >
-                    {content.newsCategories![cat]}
-                  </button>
-                ))}
-              </div>
-            )}
-            <div className="news-grid">
-              {filteredNews.map((item, idx) => (
-                <article key={idx} className="news-card">
-                  <span className="card-meta">
-                    {item.date}{item.source ? ` • ${item.source}` : ""}
-                  </span>
+            <div className="news-filters" role="group" aria-label={labels.filterLabel}>
+              {filters.map((filter) => (
+                <button
+                  key={filter}
+                  type="button"
+                  className={`news-filter ${newsFilter === filter ? "active" : ""}`}
+                  aria-pressed={newsFilter === filter}
+                  aria-controls="news-results"
+                  onClick={() => setNewsFilter(filter)}
+                >
+                  {labels.filters[filter]}
+                </button>
+              ))}
+            </div>
+            <div className="news-grid" id="news-results" aria-live="polite">
+              {visibleNews.map((item) => (
+                <article key={item.title} className="news-card">
+                  <div className="news-meta">
+                    <span className="news-category">{labels.filters[item.category]}</span>
+                    <span className="card-meta">{item.date}</span>
+                  </div>
                   <h3>{item.title}</h3>
                   <p>{item.summary}</p>
-                  {item.url && (
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      style={{ display: "inline-block", marginTop: "10px", fontSize: "0.88rem", textDecoration: "underline" }}
-                    >
-                      {content.lang === "fa" ? "مشاهده منبع ←" : content.lang === "fr" ? "Lire la source →" : "Read source →"}
+                  {item.url ? (
+                    <a className="source-link" href={item.url} target="_blank" rel="noopener noreferrer">
+                      {labels.readSource}{item.source ? ` · ${item.source}` : ""} <span aria-hidden="true">↗</span>
                     </a>
-                  )}
+                  ) : item.source ? (
+                    <span className="news-source">{item.source}</span>
+                  ) : null}
                 </article>
               ))}
+              {visibleNews.length === 0 && <p className="empty-news">{labels.emptyNews}</p>}
             </div>
           </div>
         </section>
@@ -211,36 +191,83 @@ export default function Site({ content }: { content: SiteContent }) {
             <div className="academy-box">
               <h2 className="section-title">{content.academy.title}</h2>
               <p className="academy-desc">{content.academy.description}</p>
-              {content.academy.courses && content.academy.courses.length > 0 && (
-                <div className="cards-grid" style={{ marginTop: "24px", marginBottom: "28px" }}>
-                  {content.academy.courses.map((course, idx) => (
-                    <article key={idx} className="news-card">
-                      <span className="card-meta">{course.tag}</span>
-                      <h3>{course.title}</h3>
-                      <p>{course.description}</p>
-                      <div style={{ marginTop: "10px", fontSize: "0.84rem", opacity: 0.85 }}>
-                        <span>{course.meta}</span>
-                        {course.url && (
-                          <a href={course.url} target="_blank" rel="noreferrer" style={{ marginInlineStart: "12px", textDecoration: "underline" }}>
-                            {content.lang === "fa" ? "جزئیات ←" : "Details →"}
-                          </a>
-                        )}
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              )}
+              <h3 className="subsection-title">{labels.courses}</h3>
+              <div className="academy-grid">
+                {content.academy.courses.map((course) => (
+                  <article key={course.title} className="course-card">
+                    <span className="card-meta">{course.meta}</span>
+                    <h4>{course.title}</h4>
+                    <p>{course.description}</p>
+                    {course.url && (
+                      <a className="source-link" href={course.url} target="_blank" rel="noopener noreferrer">
+                        {labels.courseLink} <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
+                  </article>
+                ))}
+              </div>
+              <h3 className="subsection-title">{labels.facilities}</h3>
               <ul className="academy-list">
                 {content.academy.highlights.map((item, idx) => (
                   <li key={idx}>{item}</li>
                 ))}
               </ul>
               <div className="academy-contact">
-                <p>
-                  <strong>{content.lang === "fa" ? "نشانی: " : content.lang === "fr" ? "Adresse : " : "Address: "}</strong>
-                  {content.academy.address}
-                </p>
-                <p>
-                  <strong>{content.lang === "fa" ? "تلفن: " : content.lang === "fr" ? "Téléphone : " : "Phone: "}</strong>
-                  <span dir="ltr">{content.academy.phones}</span>
-                </p>
+                <p><strong>{labels.address}: </strong>{content.academy.address}</p>
+                <p><strong>{labels.phones}: </strong><span dir="ltr">{content.academy.phones}</span></p>
+                <p>{content.academy.submission}</p>
+                <div className="academy-actions">
+                  <a href={content.contact.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-primary">{labels.whatsapp}</a>
+                  <a href={content.contact.telegram} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">{labels.telegram}</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="about" className="section">
+          <div className="container narrow">
+            <h2 className="section-title">{content.about.title}</h2>
+            {content.about.paragraphs.map((p, idx) => (
+              <p key={idx} className="about-paragraph">
+                {p}
+              </p>
+            ))}
+          </div>
+        </section>
+
+        <section id="contact" className="section section-alt">
+          <div className="container narrow center">
+            <h2 className="section-title">{content.contact.title}</h2>
+            <p className="subtitle">{content.contact.subtitle}</p>
+            <div className="contact-number">
+              <span>{labels.phoneLabel}</span>
+              <a href={`tel:${content.contact.phone}`} dir="ltr">{submissionPhone}</a>
+            </div>
+            <div className="social-links">
+              <a href={`tel:${content.contact.phone}`} className="btn btn-primary">{labels.call}</a>
+              <a href={content.contact.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">{labels.whatsapp}</a>
+              <a href={content.contact.telegram} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">{labels.telegram}</a>
+              <a href={content.contact.instagram} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">{labels.instagram}</a>
+              <a href={content.contact.tiwall} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">{labels.tiwall}</a>
+              <a href={content.contact.aparat} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">{labels.aparat}</a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <div className="container">
+          <p>© {new Date().getFullYear()} {content.hero.title} — Mise-en-Scène Theater Group</p>
+        </div>
+      </footer>
+
+      {lightboxImage && (
+        <div className="lightbox" role="dialog" aria-modal="true" aria-label={content.hero.title} onClick={() => setLightboxImage(null)}>
+          <button className="lightbox-close" type="button" autoFocus aria-label={labels.galleryClose} onClick={() => setLightboxImage(null)}>×</button>
+          <img src={lightboxImage} alt={content.hero.title} onClick={(event) => event.stopPropagation()} />
+        </div>
+      )}
+    </div>
+  );
+}

@@ -22,51 +22,108 @@
       "title": "Hamlet the Murderer",
       "year": "2025 – 2026",
       "venue": "Mehregan Theater Hall (Tehran) & Ethos International Theater Festival (Turkey)",
-      "description": "Written and directed by Masoud Tayebi, staged in Tehran following its international showcase in Turkey.",
-      "image": "/images/masoud-portrait.jpg"
+      "description": "Written and directed by Masoud Tayebi, staged in Tehran following its international showcase in Turkey."
     },
     {
       "title": "Ophelia",
       "year": "2018 – 2022",
       "venue": "City Theater of Tehran & International Festivals (Armenia, India, Tunisia, Sri Lanka)",
-      "description": "Archived in the MIT Global Shakespeares Video & Performance Archive; toured across four countries.",
-      "image": "/images/masoud-portrait.jpg"
+      "description": "Archived in the MIT Global Shakespeares Video & Performance Archive; toured across four countries."
     },
     {
       "title": "Hamlet Syndrome",
       "year": "2022",
       "venue": "Molavi Theater Center",
-      "description": "Masoud Tayebi's second production indexed in the MIT Global Shakespeares Archive, exploring physical dramaturgy.",
-      "image": "/images/masoud-portrait.jpg"
+      "description": "Masoud Tayebi's second production indexed in the MIT Global Shakespeares Archive, exploring physical dramaturgy."
     },
     {
       "title": "Rosaline's Curse",
       "year": "2023",
       "venue": "Qashqai Hall (City Theater) & Shahrzad Theater Complex",
-      "description": "A contemporary stage reimagining focusing on female perspectives within classical tragedies.",
-      "image": "/images/masoud-portrait.jpg"
+      "description": "A contemporary stage reimagining focusing on female perspectives within classical tragedies."
     }
   ],
   "news": [
     {
-      "title": "'Hamlet the Murderer' Staged in Tehran Following International Run in Turkey",
-      "date": "2025 – 2026",
-      "summary": "Written and directed by Masoud Tayebi, 'Hamlet the Murderer' returned to the Tehran stage at Mehregan Theater Hall after participating in Turkey's international theater festival."
+      "category": "global",
+      "title": "Hamlet Syndrome and Ophelia in MIT’s Global Shakespeares archive",
+      "date": "International recognition",
+      "summary": "The Iran Theater report records both productions in MIT’s Global Shakespeares archive and identifies Tayebi as the only Iranian director with two archived works.",
+      "url": "https://theater.ir/fa/167349",
+      "source": "Iran Theater"
     },
     {
-      "title": "Two Productions Indexed in MIT Global Shakespeares Archive",
-      "date": "International Recognition",
-      "summary": "Both 'Ophelia' and 'Hamlet Syndrome' are officially preserved in the MIT Global Shakespeares Archive, making Tayebi the first Iranian director with two archived works."
+      "category": "global",
+      "title": "Hamlet the Murderer at Turkey’s Ethos International Theatre Festival",
+      "date": "1405 SH (2026–27)",
+      "summary": "Written and directed by Masoud Tayebi, Hamlet the Murderer participated in the Ethos International Theatre Festival in Turkey.",
+      "url": "https://www.tiwall.com/masoudtayebi",
+      "source": "Tiwall"
     },
     {
-      "title": "International Festival Tour of 'Ophelia' Across Four Countries",
-      "date": "World Tour",
-      "summary": "Produced by Mise-en-Scène Theater Group, 'Ophelia' was performed at international theater festivals in Armenia, India, Tunisia, and Sri Lanka."
+      "category": "global",
+      "title": "International festival tour of Ophelia",
+      "date": "International performances",
+      "summary": "The Mise-en-Scène Theatre Group production toured festivals in Tunisia, India and Sri Lanka, as well as the Shakespeare Festival in Armenia."
     },
     {
-      "title": "Specialized Acting Workshops: 'Confronting the Role'",
-      "date": "Education & Pedagogy",
-      "summary": "Practical acting and script analysis workshops led by Masoud Tayebi at Mise-en-Scène Performing Arts Academy."
+      "category": "interviews",
+      "title": "“We no longer have theatre; we have pseudo-theatre”",
+      "date": "Mordad 1405 SH (Jul–Aug 2026)",
+      "summary": "An interview with Saba newspaper on the state of theatre and Tayebi’s critical perspective on contemporary performing arts.",
+      "source": "Saba newspaper"
+    },
+    {
+      "category": "interviews",
+      "title": "“Shakespeare opens layers of the present and future before us”",
+      "date": "Mordad 1405 SH (Jul–Aug 2026)",
+      "summary": "Tayebi speaks to Tiwall about Shakespeare and reinterpreting his works in contemporary theatre.",
+      "url": "https://www.tiwall.com/news/hamlet43.mosahebe",
+      "source": "Tiwall"
+    },
+    {
+      "category": "interviews",
+      "title": "“We are still caught in the modernism of the 1960s”",
+      "date": "Interview on Sing in the Fog",
+      "summary": "A conversation about Akbar Radi’s Sing in the Fog and the question of modernism in Iranian theatre.",
+      "url": "https://www.tiwall.com/news/sing-meh-masoud-tayebi2?print=1",
+      "source": "Tiwall"
+    },
+    {
+      "category": "interviews",
+      "title": "A modern reading of Hamlet at Molavi Theatre",
+      "date": "Interview",
+      "summary": "In conversation with Mehr News Agency, Tayebi discusses his interpretation of Hamlet and the production of Hamlet Syndrome at Molavi Theatre.",
+      "url": "https://www.mehrnews.com/news/5535170",
+      "source": "Mehr News Agency"
+    },
+    {
+      "category": "notes",
+      "title": "A note to the audiences of Hamlet Syndrome",
+      "date": "Director’s note",
+      "summary": "Tayebi reflects on creating five modern adaptations of Shakespeare’s plays.",
+      "url": "https://www.tiwall.com/wall/post/275716",
+      "source": "Tiwall"
+    },
+    {
+      "category": "performances",
+      "title": "Second run of Hamlet the Murderer",
+      "date": "Tir 1405 SH (Jun–Jul 2026)",
+      "summary": "The second run of Hamlet the Murderer took place at Mehregan Theatre House in Tehran.",
+      "url": "https://www.tiwall.com/masoudtayebi",
+      "source": "Tiwall"
+    },
+    {
+      "category": "performances",
+      "title": "Bloody Dawn on stage",
+      "date": "1403 SH (2024–25)",
+      "summary": "A production of Bloody Dawn at Iranshahr Theatre."
+    },
+    {
+      "category": "performances",
+      "title": "Rosaline’s Curse on stage",
+      "date": "1402 SH (2023–24)",
+      "summary": "Performances at the Qashqai Hall of Tehran City Theatre and Shahrzad Theatre Complex."
     }
   ],
   "academy": {
@@ -79,7 +136,31 @@
       "Dedicated publishing wing (Ideh-No Publications) and educational video series"
     ],
     "address": "No. 916, 2nd Floor, Corner of Sholevar Alley, South Kargar St., Enghelab Sq., Tehran, Iran",
-    "phones": "+98 21 6659 6153 | +98 21 6693 5297 | +98 902 256 6707"
+    "phones": "+98 21 6659 6153 | +98 21 6693 5297 | +98 902 256 6707",
+    "courses": [
+      {
+        "title": "Acting workshop: Confronting the Role",
+        "meta": "Instructor: Masoud Tayebi",
+        "description": "Practical exercises, vocal and physical development, overcoming stage fears and engaging with a role, in collaboration with Mehregan Theatre House.",
+        "url": "https://www.tiwall.com/p/bazigari219"
+      },
+      {
+        "title": "The Invisible Actor",
+        "meta": "Instructor: Masoud Tayebi",
+        "description": "Inspired by Yoshi Oida’s method, this workshop explores concentration, live presence and moving beyond contrived acting."
+      },
+      {
+        "title": "Escape from the Island of the Body – Silence",
+        "meta": "10 sessions • 3 hours each",
+        "description": "An intensive course of practical exercises, culminating in a stage performance by selected participants."
+      },
+      {
+        "title": "Specialised academy courses",
+        "meta": "Arash Ashadad • Milad Beheshti",
+        "description": "An acting workshop with Arash Ashadad and a comprehensive digital and theatre photography course with Milad Beheshti."
+      }
+    ],
+    "submission": "Students can send their studies and practice videos via Telegram or WhatsApp to +98 921 383 4995."
   },
   "videos": [
     {
@@ -155,6 +236,22 @@
     "subtitle": "For international festival invitations, artistic collaborations, or workshop inquiries at Mise-en-Scène Academy.",
     "tiwall": "https://www.tiwall.com/masoudtayebi",
     "aparat": "https://www.aparat.com/masoudtayebi_theater",
-    "instagram": "https://www.instagram.com/mizansenacademy/"
-  }
+    "instagram": "https://www.instagram.com/mise.en.scene2003",
+    "telegram": "https://t.me/tv_theatre",
+    "phone": "+989213834995",
+    "whatsapp": "https://wa.me/989213834995"
+  },
+  "metaTitle": "Masoud Tayebi | Theatre Director, Productions & Mise-en-Scène Academy",
+  "metaDescription": "Explore theatre director and playwright Masoud Tayebi’s productions, Aparat video archive, international achievements, interviews and performing arts workshops at Mise-en-Scène Academy in Tehran.",
+  "metaKeywords": [
+    "Masoud Tayebi",
+    "Mise-en-Scène Academy",
+    "Iranian theatre director",
+    "theatre acting workshops",
+    "Tehran theatre",
+    "Hamlet Syndrome",
+    "Ophelia",
+    "Hamlet the Murderer",
+    "Shakespeare"
+  ]
 }

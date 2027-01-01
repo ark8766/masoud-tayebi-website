@@ -335,3 +335,90 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+/* Selected productions: typographic posters, not repeated portrait photographs. */
+.portrait-frame { display: block; width: 100%; padding: 0; background: transparent; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.section { scroll-margin-top: 100px; }
+.work-card { display: flex; flex-direction: column; min-width: 0; }
+.work-card .card-body { flex: 1; }
+.work-poster {
+  --poster-ink: #e8d2ad;
+  --poster-bg: #211c17;
+  --poster-detail: #4c3c29;
+  min-height: 220px;
+  padding: 1.4rem;
+  background: linear-gradient(135deg, var(--poster-bg), #101014 85%);
+  color: var(--poster-ink);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.3rem;
+}
+.work-poster::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 70%;
+  aspect-ratio: 1;
+  border: 1px solid var(--poster-detail);
+  border-radius: 50%;
+  inset-inline-end: -24%;
+  top: -24%;
+  box-shadow: 0 0 0 20px color-mix(in srgb, var(--poster-detail), transparent 70%), 0 0 0 43px color-mix(in srgb, var(--poster-detail), transparent 84%);
+}
+.work-poster-1 { --poster-ink: #c7dbd5; --poster-bg: #142b2b; --poster-detail: #3b5f60; }
+.work-poster-2 { --poster-ink: #efd5d0; --poster-bg: #321b20; --poster-detail: #713e49; }
+.work-poster-3 { --poster-ink: #d9d2e4; --poster-bg: #292338; --poster-detail: #55466b; }
+.poster-top { display: flex; justify-content: space-between; align-items: baseline; gap: .7rem; }
+.poster-number { font-size: 1.05rem; font-weight: 700; letter-spacing: .1em; font-variant-numeric: tabular-nums; }
+.poster-year { font-size: .85rem; text-align: end; }
+.work-poster h3 { font-size: clamp(1.65rem, 3vw, 2.3rem); line-height: 1.3; letter-spacing: -.025em; margin: 0; overflow-wrap: anywhere; }
+[dir="rtl"] .work-poster h3 { letter-spacing: 0; }
+.poster-rule { width: 42px; height: 2px; background: currentColor; opacity: .7; }
+.news-filters { display: flex; flex-wrap: wrap; gap: .65rem; margin-bottom: 1.65rem; }
+.news-filter {
+  color: var(--muted); background: var(--card); border: 1px solid var(--border);
+  border-radius: 999px; padding: .55rem 1rem; cursor: pointer; font-size: .9rem;
+}
+.news-filter:hover { color: var(--text); border-color: var(--accent); }
+.news-filter.active { color: #111; background: var(--accent); border-color: var(--accent); font-weight: 700; }
+.news-card { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.news-meta { display: flex; flex-direction: column; gap: .25rem; margin-bottom: .55rem; }
+.news-category { color: var(--accent); font-size: .78rem; font-weight: 700; }
+.news-card .news-meta .card-meta { color: var(--muted); margin: 0; }
+.news-card p { margin-bottom: .6rem; }
+.source-link { color: var(--accent); text-decoration: underline; text-underline-offset: .22em; font-size: .9rem; margin-top: auto; padding-top: .8rem; }
+.source-link:hover { color: #f0d36e; }
+.news-source { color: var(--muted); font-size: .86rem; margin-top: auto; padding-top: .8rem; }
+.empty-news { color: var(--muted); }
+.subsection-title { font-size: 1.2rem; margin: 1.75rem 0 1rem; }
+.academy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.course-card { padding: 1.35rem; background: var(--bg-alt); border: 1px solid var(--border); border-radius: 12px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.course-card h4 { font-size: 1.18rem; margin: .15rem 0 .5rem; }
+.course-card p { color: var(--muted); font-size: .95rem; }
+.academy-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .8rem; }
+.contact-number { display: grid; gap: .25rem; margin: 0 auto 1.5rem; color: var(--muted); }
+.contact-number a { color: var(--accent); font-size: 1.35rem; font-weight: 700; justify-self: center; }
+.lightbox-close { position: absolute; top: 1rem; inset-inline-end: 1rem; background: var(--card); color: var(--text); border: 1px solid var(--border); width: 44px; height: 44px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; }
+@media (max-width: 650px) {
+  .academy-grid { grid-template-columns: 1fr; }
+  .academy-box { padding: 1.2rem; }
+  .work-poster { min-height: 190px; }
+  .section { scroll-margin-top: 185px; }
+  .cards-grid, .news-grid, .videos-grid { grid-template-columns: minmax(0, 1fr); }
+  .main-nav { order: 3; width: 100%; padding-bottom: .5rem; gap: .6rem .9rem; }
+  .header-inner { padding-top: .5rem; gap: .6rem; }
+  .hero-section { padding: 2.5rem 0; }
+}
+
+/* Four selected productions stay balanced in a two-by-two arrangement. */
+#works .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 650px) {
+  #works .cards-grid { grid-template-columns: minmax(0, 1fr); }
+}

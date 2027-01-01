@@ -22,51 +22,108 @@
       "title": "Hamlet le Meurtrier",
       "year": "2025 – 2026",
       "venue": "Salle Mehregan (Téhéran) & Festival International d'Ethos (Turquie)",
-      "description": "Écrit et mis en scène par Masoud Tayebi, présenté à Téhéran après sa tournée en Turquie.",
-      "image": "/images/masoud-portrait.jpg"
+      "description": "Écrit et mis en scène par Masoud Tayebi, présenté à Téhéran après sa tournée en Turquie."
     },
     {
       "title": "Ophélie (Ophelia)",
       "year": "2018 – 2022",
       "venue": "Théâtre de la Ville de Téhéran & Festivals Internationaux (Arménie, Inde, Tunisie, Sri Lanka)",
-      "description": "Archivé dans MIT Global Shakespeares ; présenté dans quatre pays.",
-      "image": "/images/masoud-portrait.jpg"
+      "description": "Archivé dans MIT Global Shakespeares ; présenté dans quatre pays."
     },
     {
       "title": "Le Syndrome d'Hamlet",
       "year": "2022",
       "venue": "Centre théâtral Molavi",
-      "description": "Deuxième œuvre de Masoud Tayebi indexée dans les archives MIT Global Shakespeares.",
-      "image": "/images/masoud-portrait.jpg"
+      "description": "Deuxième œuvre de Masoud Tayebi indexée dans les archives MIT Global Shakespeares."
     },
     {
       "title": "La Malédiction de Rosaline",
       "year": "2023",
       "venue": "Théâtre de la Ville (Salle Qashqai) & Complexe Shahrzad",
-      "description": "Une relecture scénique contemporaine centrée sur les figures féminines des tragédies classiques.",
-      "image": "/images/masoud-portrait.jpg"
+      "description": "Une relecture scénique contemporaine centrée sur les figures féminines des tragédies classiques."
     }
   ],
   "news": [
     {
-      "title": "« Hamlet le Meurtrier » à Téhéran après le Festival International en Turquie",
-      "date": "2025 – 2026",
-      "summary": "Après sa participation au festival international de théâtre en Turquie, la pièce écrite et mise en scène par Masoud Tayebi a été jouée à la salle Mehregan de Téhéran."
-    },
-    {
-      "title": "Deux spectacles archivés dans MIT Global Shakespeares",
+      "category": "global",
+      "title": "Le Syndrome d’Hamlet et Ophélie dans les archives Global Shakespeares du MIT",
       "date": "Reconnaissance internationale",
-      "summary": "« Ophélie » et « Le Syndrome d'Hamlet » figurent dans les archives mondiales Shakespeare du MIT, faisant de Masoud Tayebi le premier metteur en scène iranien à y compter deux œuvres."
+      "summary": "Selon le reportage d’Iran Theater, les deux spectacles figurent dans les archives Global Shakespeares du MIT et Tayebi y est présenté comme le seul metteur en scène iranien à compter deux œuvres archivées.",
+      "url": "https://theater.ir/fa/167349",
+      "source": "Iran Theater"
     },
     {
-      "title": "Tournée internationale d'« Ophélie » dans quatre pays",
-      "date": "Tournée mondiale",
-      "summary": "La création de la troupe Mise-en-Scène a été présentée en Arménie, en Inde, en Tunisie et au Sri Lanka."
+      "category": "global",
+      "title": "Hamlet le Meurtrier au Festival international de théâtre Ethos en Turquie",
+      "date": "1405 (2026–2027, calendrier iranien)",
+      "summary": "La pièce écrite et mise en scène par Masoud Tayebi a participé au Festival international de théâtre Ethos en Turquie.",
+      "url": "https://www.tiwall.com/masoudtayebi",
+      "source": "Tiwall"
     },
     {
-      "title": "Ateliers spécialisés de jeu d'acteur",
-      "date": "Formation artistique",
-      "summary": "Ateliers pratiques dirigés par Masoud Tayebi au sein de l'Académie des arts de la scène Mise-en-Scène."
+      "category": "global",
+      "title": "Tournée internationale d’Ophélie",
+      "date": "Représentations internationales",
+      "summary": "La troupe Mise-en-Scène a présenté Ophélie en Tunisie, en Inde, au Sri Lanka et au Festival Shakespeare en Arménie."
+    },
+    {
+      "category": "interviews",
+      "title": "« Nous n’avons plus de théâtre, mais du pseudo-théâtre »",
+      "date": "Mordad 1405 (juil.–août 2026)",
+      "summary": "Entretien avec le journal Saba sur la situation du théâtre et le regard critique de Tayebi sur les arts de la scène contemporains.",
+      "source": "Journal Saba"
+    },
+    {
+      "category": "interviews",
+      "title": "« Shakespeare ouvre devant nous des strates du présent et de l’avenir »",
+      "date": "Mordad 1405 (juil.–août 2026)",
+      "summary": "Entretien avec Tiwall sur Shakespeare et la relecture de ses œuvres dans le théâtre contemporain.",
+      "url": "https://www.tiwall.com/news/hamlet43.mosahebe",
+      "source": "Tiwall"
+    },
+    {
+      "category": "interviews",
+      "title": "« Nous en sommes encore au modernisme des années 1960 »",
+      "date": "Entretien sur Chante dans le brouillard",
+      "summary": "Un échange sur la pièce Chante dans le brouillard d’Akbar Radi et la modernité du théâtre iranien.",
+      "url": "https://www.tiwall.com/news/sing-meh-masoud-tayebi2?print=1",
+      "source": "Tiwall"
+    },
+    {
+      "category": "interviews",
+      "title": "Une relecture moderne d’Hamlet au théâtre Molavi",
+      "date": "Entretien",
+      "summary": "Avec l’agence Mehr, Tayebi revient sur son interprétation d’Hamlet et la représentation du Syndrome d’Hamlet au théâtre Molavi.",
+      "url": "https://www.mehrnews.com/news/5535170",
+      "source": "Agence Mehr"
+    },
+    {
+      "category": "notes",
+      "title": "Une note aux spectateurs du Syndrome d’Hamlet",
+      "date": "Note du metteur en scène",
+      "summary": "Tayebi revient sur son expérience de cinq adaptations modernes des œuvres de Shakespeare.",
+      "url": "https://www.tiwall.com/wall/post/275716",
+      "source": "Tiwall"
+    },
+    {
+      "category": "performances",
+      "title": "Deuxième série de représentations de Hamlet le Meurtrier",
+      "date": "Tir 1405 (juin–juil. 2026)",
+      "summary": "Deuxième série de représentations de Hamlet le Meurtrier au théâtre Mehregan, à Téhéran.",
+      "url": "https://www.tiwall.com/masoudtayebi",
+      "source": "Tiwall"
+    },
+    {
+      "category": "performances",
+      "title": "Aube sanglante sur scène",
+      "date": "1403 (2024–2025, calendrier iranien)",
+      "summary": "Représentation d’Aube sanglante au théâtre Iranshahr."
+    },
+    {
+      "category": "performances",
+      "title": "La Malédiction de Rosaline sur scène",
+      "date": "1402 (2023–2024, calendrier iranien)",
+      "summary": "Représentations dans la salle Qashqai du Théâtre de la Ville de Téhéran et au complexe théâtral Shahrzad."
     }
   ],
   "academy": {
@@ -79,7 +136,31 @@
       "Maison d'édition spécialisée (Éditions Ideh-No) et séries éducatives"
     ],
     "address": "N° 916, 2e étage, angle de l'allée Sholevar, rue Kargar Sud, Place Enghelab, Téhéran, Iran",
-    "phones": "+98 21 6659 6153 | +98 21 6693 5297 | +98 902 256 6707"
+    "phones": "+98 21 6659 6153 | +98 21 6693 5297 | +98 902 256 6707",
+    "courses": [
+      {
+        "title": "Atelier de jeu : Affronter le rôle",
+        "meta": "Formateur : Masoud Tayebi",
+        "description": "Exercices pratiques, travail de la voix et du corps, dépassement des peurs de la scène et exploration du rôle, en collaboration avec le théâtre Mehregan.",
+        "url": "https://www.tiwall.com/p/bazigari219"
+      },
+      {
+        "title": "L’acteur invisible",
+        "meta": "Formateur : Masoud Tayebi",
+        "description": "Inspiré de la méthode de Yoshi Oida, cet atelier privilégie la concentration, la présence vivante sur scène et un jeu sans artifice."
+      },
+      {
+        "title": "S’échapper de l’île du corps – Silence",
+        "meta": "10 séances • 3 heures chacune",
+        "description": "Formation intensive et exercices pratiques, suivis d’une représentation sur scène pour les élèves sélectionnés."
+      },
+      {
+        "title": "Formations spécialisées de l’académie",
+        "meta": "Arash Ashadad • Milad Beheshti",
+        "description": "Atelier de jeu avec Arash Ashadad et formation complète en photographie numérique et théâtrale avec Milad Beheshti."
+      }
+    ],
+    "submission": "Les élèves peuvent envoyer leurs exercices et vidéos de travail par Telegram ou WhatsApp au +98 921 383 4995."
   },
   "videos": [
     {
@@ -155,6 +236,23 @@
     "subtitle": "Pour toute invitation à des festivals internationaux, collaboration artistique ou inscription à l'Académie Mise-en-Scène.",
     "tiwall": "https://www.tiwall.com/masoudtayebi",
     "aparat": "https://www.aparat.com/masoudtayebi_theater",
-    "instagram": "https://www.instagram.com/mizansenacademy/"
-  }
+    "instagram": "https://www.instagram.com/mise.en.scene2003",
+    "telegram": "https://t.me/tv_theatre",
+    "phone": "+989213834995",
+    "whatsapp": "https://wa.me/989213834995"
+  },
+  "metaTitle": "Masoud Tayebi | Metteur en scène, spectacles et Académie Mise-en-Scène",
+  "metaDescription": "Découvrez les spectacles de Masoud Tayebi, metteur en scène et dramaturge iranien, ses vidéos Aparat, ses actualités internationales, ses entretiens et les ateliers de l’Académie Mise-en-Scène à Téhéran.",
+  "metaKeywords": [
+    "Masoud Tayebi",
+    "Académie Mise-en-Scène",
+    "théâtre iranien",
+    "mise en scène",
+    "cours de théâtre",
+    "jeu d’acteur",
+    "Téhéran",
+    "Ophélie",
+    "Syndrome d’Hamlet",
+    "Shakespeare"
+  ]
 }
