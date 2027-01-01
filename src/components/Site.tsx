@@ -6,14 +6,51 @@ import type { SiteContent, Locale } from "@/lib/content";
 
 export default function Site({ content }: { content: SiteContent }) {
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
+  const [activeCat, setActiveCat] = useState<string>("all");
+
   const locales: { code: Locale; label: string }[] = [
     { code: "fa", label: "فارسی" },
     { code: "en", label: "EN" },
     { code: "fr", label: "FR" },
   ];
 
+  const filteredNews =
+    activeCat === "all"
+      ? content.news
+      : content.news.filter((item) => item.category === activeCat);
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "مسعود طیبی",
+    alternateName: "Masoud Tayebi",
+    jobTitle: content.hero.kicker,
+    worksFor: {
+      "@type": "EducationalOrganization",
+      name: content.academy.title,
+      address: content.academy.address,
+      telephone: content.contact.whatsappPhone || "+989213834995",
+      sameAs: [
+        content.contact.instagram,
+        content.contact.telegram,
+        content.contact.tiwall,
+      ].filter(Boolean),
+    },
+    sameAs: [
+      content.contact.tiwall,
+      content.contact.aparat,
+      content.contact.instagram,
+      content.contact.telegram,
+    ].filter(Boolean),
+  };
+
   return (
     <div dir={content.dir} lang={content.lang} className="site-wrapper">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
       <header className="site-header">
         <div className="container header-inner">
           <a href="#top" className="brand">
@@ -80,14 +117,42 @@ export default function Site({ content }: { content: SiteContent }) {
             <div className="cards-grid">
               {content.works.map((work, idx) => (
                 <article key={idx} className="card">
-                  <div
-                    className="card-image-wrap"
-                    onClick={() => setLightboxImage(work.image)}
-                    role="button"
-                    tabIndex={0}
-                  >
-                    <img src={work.image} alt={work.title} />
-                  </div>
+                  {work.image ? (
+                    <div
+                      className="card-image-wrap"
+                      onClick={() => setLightboxImage(work.image!)}
+                      role="button"
+                      tabIndex={0}
+                    >
+                      <img src={work.image} alt={work.title} />
+                    </div>
+                  ) : (
+                    <div
+                      style={{
+                        padding: "28px 22px",
+                        background:
+                          "linear-gradient(135deg, rgba(199,168,117,0.16), rgba(23,23,21,0.95))",
+                        borderBottom: "1px solid rgba(255,255,255,0.08)",
+                        display: "flex",
+                        flexDirection: "column",
+                        justifyContent: "space-between",
+                        minHeight: "130px",
+                      }}
+                    >
+                      <span
+                        style={{
+                          fontSize: "0.75rem",
+                          opacity: 0.7,
+                          letterSpacing: "0.15em",
+                        }}
+                      >
+                        0{idx + 1} / STAGE PRODUCTION
+                      </span>
+                      <strong style={{ fontSize: "1.2rem", marginTop: "12px" }}>
+                        {work.title}
+                      </strong>
+                    </div>
+                  )}
                   <div className="card-body">
                     <span className="card-meta">
                       {work.year} • {work.venue}
@@ -109,7 +174,7 @@ export default function Site({ content }: { content: SiteContent }) {
                 <article key={idx} className="video-card">
                   <div className="video-embed">
                     <iframe
-                      src={`https://www.aparat.com/video/video/embed/videohash/${video.aparatId}/vt/frame`}
+                      src={`https://aparat.com{video.aparatId}/vt/frame`}
                       title={video.title}
                       allowFullScreen
                       loading="lazy"
@@ -129,12 +194,60 @@ export default function Site({ content }: { content: SiteContent }) {
         <section id="news" className="section">
           <div className="container">
             <h2 className="section-title">{content.nav.news}</h2>
+
+            {content.newsCategories && (
+              <div
+                style={{
+                  display: "flex",
+                  gap: "10px",
+                  flexWrap: "wrap",
+                  marginBottom: "24px",
+                }}
+              >
+                {(
+                  ["all", "global", "interview", "note", "news"] as const
+                ).map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setActiveCat(cat)}
+                    className={`lang-btn ${activeCat === cat ? "active" : ""}`}
+                    style={{ cursor: "pointer", padding: "8px 14px" }}
+                  >
+                    {content.newsCategories![cat]}
+                  </button>
+                ))}
+              </div>
+            )}
+
             <div className="news-grid">
-              {content.news.map((item, idx) => (
+              {filteredNews.map((item, idx) => (
                 <article key={idx} className="news-card">
-                  <span className="card-meta">{item.date}</span>
+                  <span className="card-meta">
+                    {item.date}
+                    {item.source ? ` • ${item.source}` : ""}
+                  </span>
                   <h3>{item.title}</h3>
                   <p>{item.summary}</p>
+                  {item.url && (
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{
+                        display: "inline-block",
+                        marginTop: "10px",
+                        fontSize: "0.88rem",
+                        textDecoration: "underline",
+                      }}
+                    >
+                      {content.lang === "fa"
+                        ? "مشاهده منبع ←"
+                        : content.lang === "fr"
+                        ? "Lire la source →"
+                        : "Read source →"}
+                    </a>
+                  )}
                 </article>
               ))}
             </div>
@@ -146,66 +259,18 @@ export default function Site({ content }: { content: SiteContent }) {
             <div className="academy-box">
               <h2 className="section-title">{content.academy.title}</h2>
               <p className="academy-desc">{content.academy.description}</p>
-              <ul className="academy-list">
-                {content.academy.highlights.map((item, idx) => (
-                  <li key={idx}>{item}</li>
-                ))}
-              </ul>
-              <div className="academy-contact">
-                <p>
-                  <strong>{content.lang === "fa" ? "نشانی: " : content.lang === "fr" ? "Adresse : " : "Address: "}</strong>
-                  {content.academy.address}
-                </p>
-                <p>
-                  <strong>{content.lang === "fa" ? "تلفن: " : content.lang === "fr" ? "Téléphone : " : "Phone: "}</strong>
-                  <span dir="ltr">{content.academy.phones}</span>
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
 
-        <section id="about" className="section">
-          <div className="container narrow">
-            <h2 className="section-title">{content.about.title}</h2>
-            {content.about.paragraphs.map((p, idx) => (
-              <p key={idx} className="about-paragraph">
-                {p}
-              </p>
-            ))}
-          </div>
-        </section>
-
-        <section id="contact" className="section section-alt">
-          <div className="container narrow center">
-            <h2 className="section-title">{content.contact.title}</h2>
-            <p className="subtitle">{content.contact.subtitle}</p>
-            <div className="social-links">
-              <a href={content.contact.tiwall} target="_blank" rel="noreferrer" className="btn btn-secondary">
-                Tiwall
-              </a>
-              <a href={content.contact.aparat} target="_blank" rel="noreferrer" className="btn btn-secondary">
-                Aparat
-              </a>
-              <a href={content.contact.instagram} target="_blank" rel="noreferrer" className="btn btn-secondary">
-                Instagram
-              </a>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer className="site-footer">
-        <div className="container">
-          <p>© {new Date().getFullYear()} {content.hero.title} — Mise-en-Scène Theater Group</p>
-        </div>
-      </footer>
-
-      {lightboxImage && (
-        <div className="lightbox" onClick={() => setLightboxImage(null)}>
-          <img src={lightboxImage} alt="Preview" />
-        </div>
-      )}
-    </div>
-  );
-}
+              {content.academy.courses && content.academy.courses.length > 0 && (
+                <div
+                  className="cards-grid"
+                  style={{ marginTop: "24px", marginBottom: "28px" }}
+                >
+                  {content.academy.courses.map((course, idx) => (
+                    <article key={idx} className="news-card">
+                      <span className="card-meta">{course.tag}</span>
+                      <h3>{course.title}</h3>
+                      <p>{course.description}</p>
+                      <div
+                        style={{
+                          marginTop: "12px",
+                          fontSize: "0.84rem",
