@@ -53,9 +53,7 @@ export default function Site({ content }: { content: SiteContent }) {
 
       <header className="site-header">
         <div className="container header-inner">
-          <a href="#top" className="brand">
-            {content.hero.title}
-          </a>
+          <a href="#top" className="brand">{content.hero.title}</a>
           <nav className="main-nav">
             <a href="#works">{content.nav.works}</a>
             <a href="#videos">{content.nav.videos}</a>
@@ -86,12 +84,8 @@ export default function Site({ content }: { content: SiteContent }) {
               <h1>{content.hero.title}</h1>
               <p className="subtitle">{content.hero.subtitle}</p>
               <div className="hero-actions">
-                <a href="#videos" className="btn btn-primary">
-                  {content.hero.primaryCta}
-                </a>
-                <a href="#academy" className="btn btn-secondary">
-                  {content.hero.secondaryCta}
-                </a>
+                <a href="#videos" className="btn btn-primary">{content.hero.primaryCta}</a>
+                <a href="#academy" className="btn btn-secondary">{content.hero.secondaryCta}</a>
               </div>
             </div>
             <div className="hero-media">
@@ -101,11 +95,7 @@ export default function Site({ content }: { content: SiteContent }) {
                 role="button"
                 tabIndex={0}
               >
-                <img
-                  src={content.hero.portrait}
-                  alt={content.hero.title}
-                  className="portrait-img"
-                />
+                <img src={content.hero.portrait} alt={content.hero.title} className="portrait-img" />
               </div>
             </div>
           </div>
@@ -129,35 +119,18 @@ export default function Site({ content }: { content: SiteContent }) {
                   ) : (
                     <div
                       style={{
-                        padding: "28px 22px",
-                        background:
-                          "linear-gradient(135deg, rgba(199,168,117,0.16), rgba(23,23,21,0.95))",
+                        padding: "26px 20px",
+                        background: "linear-gradient(135deg, rgba(199,168,117,0.16), rgba(23,23,21,0.95))",
                         borderBottom: "1px solid rgba(255,255,255,0.08)",
-                        display: "flex",
-                        flexDirection: "column",
-                        justifyContent: "space-between",
-                        minHeight: "130px",
                       }}
                     >
-                      <span
-                        style={{
-                          fontSize: "0.75rem",
-                          opacity: 0.7,
-                          letterSpacing: "0.15em",
-                        }}
-                      >
-                        0{idx + 1} / STAGE PRODUCTION
-                      </span>
-                      <strong style={{ fontSize: "1.2rem", marginTop: "12px" }}>
-                        {work.title}
-                      </strong>
+                      <span style={{ fontSize: "0.75rem", opacity: 0.7 }}>0{idx + 1} / THEATRE</span>
+                      <h3 style={{ marginTop: "8px", marginBottom: 0 }}>{work.title}</h3>
                     </div>
                   )}
                   <div className="card-body">
-                    <span className="card-meta">
-                      {work.year} • {work.venue}
-                    </span>
-                    <h3>{work.title}</h3>
+                    <span className="card-meta">{work.year} • {work.venue}</span>
+                    {work.image && <h3>{work.title}</h3>}
                     <p>{work.description}</p>
                   </div>
                 </article>
@@ -194,19 +167,9 @@ export default function Site({ content }: { content: SiteContent }) {
         <section id="news" className="section">
           <div className="container">
             <h2 className="section-title">{content.nav.news}</h2>
-
             {content.newsCategories && (
-              <div
-                style={{
-                  display: "flex",
-                  gap: "10px",
-                  flexWrap: "wrap",
-                  marginBottom: "24px",
-                }}
-              >
-                {(
-                  ["all", "global", "interview", "note", "news"] as const
-                ).map((cat) => (
+              <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginBottom: "24px" }}>
+                {(["all", "global", "interview", "note", "news"] as const).map((cat) => (
                   <button
                     key={cat}
                     type="button"
@@ -219,13 +182,11 @@ export default function Site({ content }: { content: SiteContent }) {
                 ))}
               </div>
             )}
-
             <div className="news-grid">
               {filteredNews.map((item, idx) => (
                 <article key={idx} className="news-card">
                   <span className="card-meta">
-                    {item.date}
-                    {item.source ? ` • ${item.source}` : ""}
+                    {item.date}{item.source ? ` • ${item.source}` : ""}
                   </span>
                   <h3>{item.title}</h3>
                   <p>{item.summary}</p>
@@ -234,18 +195,9 @@ export default function Site({ content }: { content: SiteContent }) {
                       href={item.url}
                       target="_blank"
                       rel="noreferrer"
-                      style={{
-                        display: "inline-block",
-                        marginTop: "10px",
-                        fontSize: "0.88rem",
-                        textDecoration: "underline",
-                      }}
+                      style={{ display: "inline-block", marginTop: "10px", fontSize: "0.88rem", textDecoration: "underline" }}
                     >
-                      {content.lang === "fa"
-                        ? "مشاهده منبع ←"
-                        : content.lang === "fr"
-                        ? "Lire la source →"
-                        : "Read source →"}
+                      {content.lang === "fa" ? "مشاهده منبع ←" : content.lang === "fr" ? "Lire la source →" : "Read source →"}
                     </a>
                   )}
                 </article>
@@ -259,18 +211,36 @@ export default function Site({ content }: { content: SiteContent }) {
             <div className="academy-box">
               <h2 className="section-title">{content.academy.title}</h2>
               <p className="academy-desc">{content.academy.description}</p>
-
               {content.academy.courses && content.academy.courses.length > 0 && (
-                <div
-                  className="cards-grid"
-                  style={{ marginTop: "24px", marginBottom: "28px" }}
-                >
+                <div className="cards-grid" style={{ marginTop: "24px", marginBottom: "28px" }}>
                   {content.academy.courses.map((course, idx) => (
                     <article key={idx} className="news-card">
                       <span className="card-meta">{course.tag}</span>
                       <h3>{course.title}</h3>
                       <p>{course.description}</p>
-                      <div
-                        style={{
-                          marginTop: "12px",
-                          fontSize: "0.84rem",
+                      <div style={{ marginTop: "10px", fontSize: "0.84rem", opacity: 0.85 }}>
+                        <span>{course.meta}</span>
+                        {course.url && (
+                          <a href={course.url} target="_blank" rel="noreferrer" style={{ marginInlineStart: "12px", textDecoration: "underline" }}>
+                            {content.lang === "fa" ? "جزئیات ←" : "Details →"}
+                          </a>
+                        )}
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )}
+              <ul className="academy-list">
+                {content.academy.highlights.map((item, idx) => (
+                  <li key={idx}>{item}</li>
+                ))}
+              </ul>
+              <div className="academy-contact">
+                <p>
+                  <strong>{content.lang === "fa" ? "نشانی: " : content.lang === "fr" ? "Adresse : " : "Address: "}</strong>
+                  {content.academy.address}
+                </p>
+                <p>
+                  <strong>{content.lang === "fa" ? "تلفن: " : content.lang === "fr" ? "Téléphone : " : "Phone: "}</strong>
+                  <span dir="ltr">{content.academy.phones}</span>
+                </p>
